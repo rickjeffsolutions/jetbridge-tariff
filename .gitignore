@@ -1,0 +1,108 @@
+# jetbridge-tariff .gitignore
+# started this file at like 1am after Renata pushed her .env to main AGAIN
+# never forget. never forgive. JIRA-1182
+
+# dependencies
+node_modules/
+vendor/
+.pnp
+.pnp.js
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# build output
+dist/
+build/
+out/
+.next/
+target/
+*.egg-info/
+*.egg
+*.whl
+*.class
+*.o
+*.so
+
+# secrets — yes these belong here, yes Renata
+.env
+.env.*
+.env.local
+.env.production
+!.env.example
+secrets.yaml
+secrets.json
+config/credentials.yml
+config/master.key
+*.pem
+*.key
+*.p12
+*.pfx
+# добавил после инцидента с Фернандо в апреле
+private_keys/
+certs/local/
+
+# sensor calibration dumps — DO NOT commit these
+# they're 800MB each and git-lfs is "not in the budget" apparently (CR-2291)
+calibration/dumps/
+calibration/*.raw
+calibration/*.bin
+gate_sensor_logs/
+*.sensor_dump
+*.calibration
+local_telemetry/
+raw_capture/
+# Hemi said there's a ticket for archiving these to S3. sure there is.
+
+# IDE / editor junk
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# test artifacts
+coverage/
+.coverage
+.pytest_cache/
+htmlcov/
+*.lcov
+test-results/
+junit*.xml
+
+# local overrides — nobody else's machine is like mine and that's fine
+docker-compose.override.yml
+local.config.js
+local_settings.py
+# TODO: ask Dmitri if we should be committing any of the override files for staging
+# blocked since March 14, he never responds on Slack before noon
+
+# logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pids/
+*.pid
+
+# misc junk that accumulated
+.temp/
+tmp/
+scratch/
+.scratch/
+archive/
+# 不要问我为什么 archive/ keeps showing up untracked. I don't know either.
+old_stuff/
+*.bak
+*.orig
